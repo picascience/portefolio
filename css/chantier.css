@@ -1,0 +1,132 @@
+/* Les huit modèles du Chantier. Couleurs : celles du métier choisi
+   (--fond, --txt, --acc, --sur-acc, --e0 à --e3) ; papier : --papier. */
+.site {
+  min-height: 100%;
+  background: var(--fond); color: var(--txt);
+  font: 400 14.5px/1.45 var(--texte);
+  -webkit-user-select: none; user-select: none;
+}
+.site .bloc { padding: 18px 18px; visibility: hidden; }
+.site .bloc.pose { visibility: visible; }
+.site h1 { margin: 0; font: 600 34px/1 var(--titre); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.site h2 { margin: 0 0 10px; font: 600 21px/1.1 var(--titre); letter-spacing: -.01em; }
+.site p { margin: 0 0 6px; }
+.site .petit { font-size: 13px; opacity: .78; margin-top: 8px; }
+.pap { background: var(--papier) 50% 50% / cover no-repeat, var(--e0); }
+.site .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.site .btn {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px;
+  background: var(--acc); color: var(--sur-acc); border-radius: 999px;
+  font: 500 14.5px/1 var(--texte);
+}
+.site .btn.creux { background: transparent; color: var(--txt); box-shadow: inset 0 0 0 1.5px var(--txt); }
+.site .prix { list-style: none; margin: 0; padding: 0; }
+.site .prix li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; }
+.site .prix i { flex: 1; border-bottom: 1.5px dotted currentColor; opacity: .35; transform: translateY(-4px); }
+.site .prix b { font-weight: 500; white-space: nowrap; }
+.site .horaires { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
+.site .horaires dt { font-weight: 500; }
+.site .horaires dd { margin: 0; }
+.site .tape.ecrit::after {
+  content: ""; display: inline-block; width: 2px; height: .82em; margin-left: 2px;
+  background: currentColor; vertical-align: -.06em; animation: plume .5s steps(1) infinite;
+}
+@keyframes plume { 50% { opacity: 0; } }
+
+/* ---- boulangerie : vitrine en arche, italique de devanture ---- */
+.m-boulangerie .b-tete { text-align: center; padding-top: 34px; }
+.m-boulangerie h1 { font: italic 400 42px/.95 var(--titre); }
+.m-boulangerie .b-tete p { margin-top: 8px; font-size: 13px; letter-spacing: .04em; }
+.m-boulangerie .arche { height: 220px; border-radius: 999px 999px 4px 4px; margin: 0 6px; box-shadow: 0 0 0 5px var(--fond), 0 0 0 6.5px var(--txt); }
+.m-boulangerie .heures { display: flex; gap: 6px; flex-wrap: wrap; }
+.m-boulangerie .heures span { padding: 6px 11px; border-radius: 999px; background: var(--e1); color: var(--txt); font-weight: 500; }
+.m-boulangerie .b-commande { background: var(--txt); color: var(--fond); margin: 8px 0; }
+.m-boulangerie .b-commande .btn { background: var(--fond); color: var(--txt); }
+
+/* ---- garage : enseigne sombre, ruban en biais ---- */
+.m-garage .g-tete { background: var(--e0); color: var(--fond); padding: 30px 18px 18px; border-bottom: 7px solid var(--e3); }
+.m-garage h1 { font: 600 33px/.98 var(--texte); letter-spacing: -.035em; }
+.m-garage .g-tete p { margin-top: 10px; opacity: .8; }
+.m-garage .g-rdv .btn { width: 100%; justify-content: center; min-height: 52px; border-radius: 6px; font-size: 16px; }
+.m-garage .g-ruban { padding: 8px 0; overflow: hidden; }
+.m-garage .ruban { height: 96px; margin: 0 -24px; transform: skewY(-6deg); display: flex; align-items: center; justify-content: center; }
+.m-garage .ruban span { transform: skewY(6deg); background: var(--fond); padding: 5px 12px; font-weight: 600; letter-spacing: .01em; }
+.m-garage .g-tarifs h2 { font: 600 19px/1 var(--texte); }
+.m-garage .g-promesse { border-left: 6px solid var(--e2); margin: 4px 18px; padding: 10px 14px; font: 400 18px/1.3 var(--titre); }
+.m-garage .btn { border-radius: 6px; }
+
+/* ---- restaurant : carte posée sur le papier ---- */
+.m-restaurant .r-tete { padding-top: 32px; }
+.m-restaurant h1 { font-size: 38px; }
+.m-restaurant .r-tete em { font-family: var(--titre); font-size: 16px; }
+.m-restaurant .nappe { padding: 22px 16px; }
+.m-restaurant .carton { background: var(--fond); padding: 22px 14px 18px; text-align: center; }
+.m-restaurant .carton p { font: italic 400 19px/1.2 var(--titre); }
+.m-restaurant .carton .btns { justify-content: center; }
+.m-restaurant .r-jour h2 { text-align: center; font-style: italic; font-weight: 400; font-size: 24px; }
+.m-restaurant .assiettes { display: flex; justify-content: space-between; }
+.m-restaurant .assiettes span { width: 86px; height: 86px; border-radius: 50%; box-shadow: 0 0 0 4px var(--fond), 0 0 0 5.5px var(--txt); }
+.m-restaurant .assiettes span:nth-child(2) { background-position: 30% 70%; background-size: 260%; }
+.m-restaurant .assiettes span:nth-child(3) { background-position: 80% 20%; background-size: 340%; }
+
+/* ---- coiffeur : un miroir rond ---- */
+.m-coiffeur .c-miroir { text-align: center; padding-top: 30px; }
+.m-coiffeur .miroir { width: 196px; height: 228px; margin: 0 auto 18px; border-radius: 50%; box-shadow: 0 0 0 6px var(--fond), 0 0 0 7.5px var(--txt); }
+.m-coiffeur h1 { font: italic 400 38px/1 var(--titre); }
+.m-coiffeur .c-rdv { text-align: center; }
+.m-coiffeur .c-rdv .btns { justify-content: center; }
+.m-coiffeur .bande { height: 64px; margin: 0 -18px 12px; background-size: 180%; }
+.m-coiffeur .c-tarifs h2 { font-style: italic; font-weight: 400; }
+
+/* ---- BTP : bord orange, grille de chantiers ---- */
+.m-btp .t-tete { border-left: 12px solid var(--e1); padding-top: 28px; }
+.m-btp h1 { font: 600 31px/1 var(--texte); letter-spacing: -.03em; }
+.m-btp .t-tete p { margin-top: 8px; }
+.m-btp .btn { border-radius: 3px; }
+.m-btp .t-devis .btn { min-height: 52px; font-size: 16px; }
+.m-btp .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.m-btp figure { margin: 0; }
+.m-btp figure span { display: block; aspect-ratio: 1; }
+.m-btp figure:nth-child(2) span { background-position: 70% 10%; background-size: 300%; }
+.m-btp figure:nth-child(3) span { background-position: 10% 90%; background-size: 260%; }
+.m-btp figure:nth-child(4) span { background-position: 90% 60%; background-size: 380%; }
+.m-btp figcaption { font-size: 13px; margin-top: 4px; }
+.m-btp .coches { list-style: none; margin: 0; padding: 0; }
+.m-btp .coches li { position: relative; padding: 6px 0 6px 26px; }
+.m-btp .coches li::before { content: ""; position: absolute; left: 3px; top: 9px; width: 6px; height: 11px; border: solid var(--acc); border-width: 0 2.5px 2.5px 0; transform: rotate(40deg); }
+
+/* ---- boutique : vitrine haute, deux pièces ---- */
+.m-boutique .o-tete { text-align: center; padding-top: 28px; }
+.m-boutique h1 { font: 400 34px/1 var(--titre); letter-spacing: .01em; }
+.m-boutique .nav { display: flex; justify-content: center; gap: 14px; margin-top: 12px; font-size: 13px; }
+.m-boutique .nav span { text-decoration: underline; text-underline-offset: 3px; }
+.m-boutique .vitrine { height: 250px; display: flex; align-items: flex-end; padding: 12px; }
+.m-boutique .vitrine p { background: var(--fond); padding: 6px 10px; margin: 0; font: italic 400 17px/1 var(--titre); }
+.m-boutique .pieces { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.m-boutique figure { margin: 0; }
+.m-boutique figure span { display: block; aspect-ratio: 4 / 5; background-size: 280%; background-position: 20% 30%; }
+.m-boutique figure:nth-child(2) span { background-position: 85% 75%; }
+.m-boutique figcaption { font-size: 13px; margin-top: 6px; display: flex; flex-direction: column; }
+.m-boutique .o-retrait em { font-family: var(--titre); font-size: 17px; }
+
+/* ---- snack : couleur franche, prix énormes ---- */
+.m-snack .s-tete { background: var(--e0); color: var(--fond); padding: 34px 18px 22px; }
+.m-snack h1 { font: 600 46px/.88 var(--texte); letter-spacing: -.045em; }
+.m-snack .s-tete p { margin-top: 12px; font-weight: 500; }
+.m-snack .prix.gros li { padding: 7px 0; font-size: 16px; }
+.m-snack .prix.gros b { font: 600 26px/1 var(--texte); letter-spacing: -.03em; }
+.m-snack .s-vague { padding: 0; }
+.m-snack .vague { height: 90px; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.m-snack .btn { border-radius: 10px; }
+
+/* ---- cabinet : liseré de papier, sobre ---- */
+.m-cabinet .k-tete { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding-top: 34px; }
+.m-cabinet .lisere { min-height: 150px; margin-top: -34px; background-size: 520%; background-position: 40% 50%; }
+.m-cabinet h1 { font: 600 31px/1 var(--titre); }
+.m-cabinet .k-tete p { margin-top: 8px; }
+.m-cabinet .btn { border-radius: 4px; }
+.m-cabinet .domaines { margin: 0; }
+.m-cabinet .domaines dt { font: 600 17px/1.2 var(--titre); margin-top: 10px; }
+.m-cabinet .domaines dd { margin: 2px 0 0; }
+.m-cabinet .k-methode p { font: 400 19px/1.25 var(--titre); }
+.m-cabinet .k-methode span { font-style: italic; color: var(--acc); }

@@ -1,0 +1,360 @@
+/* Fontshare, licence libre (ITF Free Font License), auto-hébergées */
+@font-face { font-family: "Gambetta"; src: url("../fonts/Gambetta-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gambetta"; src: url("../fonts/Gambetta-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gambetta"; src: url("../fonts/Gambetta-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../fonts/GeneralSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../fonts/GeneralSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  --eau: #D6DFDC;
+  --lapis: #23408E;
+  --garance: #A8322D;
+  --ocre: #C9962B;
+  --galle: #1E1B18;
+  --malachite: #2F7D62;
+  --titre: "Gambetta", "Iowan Old Style", Georgia, serif;
+  --texte: "General Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --gutter: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--eau);
+  color: var(--galle);
+  font: 400 16px/1.5 var(--texte);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+:focus-visible { outline: 2px solid var(--lapis); outline-offset: 3px; }
+
+/* ---------- Bassin ---------- */
+.bassin {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+}
+.bassin canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+/* trame de papier : grain très léger posé sur l'eau */
+.bassin::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .11 0 0 0 0 .09 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.marque {
+  position: absolute; top: 14px; left: var(--gutter); z-index: 2;
+  margin: 0;
+  font: 600 clamp(22px, 2.3vw, 30px)/1 var(--titre);
+  letter-spacing: -.01em;
+  color: var(--lapis);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .74s ease;
+}
+.marque i { font-weight: 400; }
+/* le nom est écrit en gouttes dans le bassin ; la marque du coin n'arrive qu'après */
+.ouvert .marque { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .marque { transition: none; } }
+
+.phrase {
+  position: absolute; left: var(--gutter); bottom: 92px; z-index: 2;
+  margin: 0; max-width: 17ch;
+  font: 400 clamp(26px, 4.2vw, 58px)/1.02 var(--titre);
+  letter-spacing: -.02em;
+  color: var(--galle);
+  pointer-events: none;
+}
+
+.outils {
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: 22px; z-index: 3;
+  display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+}
+.outils button {
+  font: 500 15px/1 var(--texte);
+  color: var(--galle);
+  background: var(--eau);
+  border: 1.5px solid var(--galle);
+  border-radius: 999px;
+  padding: 12px 16px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.outils button[aria-pressed="true"] { background: var(--galle); color: var(--eau); }
+.outils .vide { margin-left: auto; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Projets : la palette de gouttes ---------- */
+.bassin { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.projets {
+  position: absolute; z-index: 3;
+  left: var(--gutter); right: var(--gutter);
+  bottom: calc(12px + env(safe-area-inset-bottom));
+}
+.legende {
+  margin: 0 0 6px; min-height: 2.8em;
+  display: flex; align-items: flex-end;
+  font: 400 14px/1.4 var(--texte); color: var(--galle);
+  pointer-events: none;
+}
+.legende b { font-weight: 500; }
+.palette {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.encre {
+  -webkit-appearance: none; appearance: none;
+  border: 0; background: none; padding: 0; margin: 0; color: inherit; font: inherit;
+  min-width: 44px; min-height: 58px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pastille {
+  display: block; flex: none;
+  width: var(--d); height: var(--d);
+  /* une goutte, pas un cercle de compas */
+  border-radius: 52% 48% 50% 49% / 48% 52% 49% 51%;
+  background: radial-gradient(circle at var(--o, 50% 50%), var(--c1) 0 var(--k, 44%), var(--c0) calc(var(--k, 44%) + 1%));
+  box-shadow: inset 0 0 0 1px rgba(30, 27, 24, .2);
+  transition: transform .34s cubic-bezier(.3, 1.4, .5, 1);
+}
+.encre:active .pastille { transform: scale(.9); }
+/* l'encre est dans l'eau : il en reste moins dans la palette */
+.encre.posee .pastille { transform: scale(.6); }
+.encre .nom {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.encre:focus-visible { outline: none; }
+.encre:focus-visible .pastille { outline: 2px solid var(--lapis); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .pastille { transition: none; } }
+
+/* ---------- La feuille : l'empreinte devient la fiche ---------- */
+.feuille { position: fixed; inset: 0; z-index: 10; }
+.feuille[hidden] { display: none; }
+.papier {
+  position: absolute; inset: 0;
+  background-color: var(--eau);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .11 0 0 0 0 .09 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  display: grid; grid-template-rows: 36svh auto;
+  will-change: transform;
+}
+.empreinte { display: block; width: 100%; height: 100%; min-height: 220px; }
+.fiche { padding: 22px var(--gutter) calc(28px + env(safe-area-inset-bottom)); }
+.fiche h2 {
+  margin: 0 0 10px;
+  font: 600 clamp(40px, 10vw, 88px)/.95 var(--titre);
+  letter-spacing: -.025em; color: var(--galle);
+}
+.fiche h2:focus { outline: none; }
+.fiche h2:focus-visible { outline: 2px solid var(--lapis); outline-offset: 4px; }
+.fiche-phrase { margin: 0 0 18px; max-width: 32ch; font: 400 18px/1.4 var(--texte); }
+.fiche-capture { margin: 0 0 20px; }
+.fiche-capture[hidden] { display: none; }
+.fiche-capture img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid rgba(30, 27, 24, .22);
+}
+.fiche-actions { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.ouvrir {
+  display: inline-flex; align-items: center; gap: .4em; min-height: 46px; padding: 0 22px;
+  background: var(--galle); color: var(--eau);
+  border-radius: 999px; text-decoration: none;
+  font: 500 16px/1 var(--texte);
+}
+.ouvrir[hidden], .bientot[hidden] { display: none; }
+.ouvrir:hover { background: var(--lapis); }
+.bientot { font: italic 400 20px/1.2 var(--titre); color: var(--garance); }
+.remettre {
+  -webkit-appearance: none; appearance: none;
+  border: 0; background: none; color: var(--galle);
+  min-height: 44px; padding: 0 4px; cursor: pointer;
+  font: 500 15px/1 var(--texte);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+
+/* lien vers la suite, sous la marque */
+.suite {
+  position: absolute; z-index: 3; left: var(--gutter); top: 48px;
+  font: 400 15px/1.3 var(--texte); color: var(--galle); text-decoration: none;
+  padding: 6px 0; min-height: 44px; display: inline-flex; align-items: center; gap: .32em;
+}
+.suite u { text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.suite:hover u { color: var(--lapis); }
+
+/* ---------- boutons communs ---------- */
+.plein, .cadre, .vide {
+  -webkit-appearance: none; appearance: none;
+  font: 500 16px/1 var(--texte); cursor: pointer;
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none;
+}
+.plein { background: var(--galle); color: var(--eau); border: 0; }
+.plein.lapis { background: var(--lapis); }
+.plein:hover { background: var(--lapis); }
+.plein.lapis:hover { background: var(--galle); }
+.cadre { background: transparent; color: var(--galle); border: 1.5px solid var(--galle); }
+.cadre[aria-pressed="true"] { background: var(--galle); color: var(--eau); }
+.vide { background: none; border: 0; color: var(--galle); padding: 0 6px; text-decoration: underline; text-underline-offset: 4px; }
+
+h2 { font-weight: 600; }
+
+/* ---------- Marbre ta marque ---------- */
+.marbre, .chantier { position: relative; padding: 76px var(--gutter) 64px; }
+.m-texte h2, .c-texte h2 {
+  margin: 0 0 12px;
+  font: 600 clamp(40px, 7.4vw, 92px)/.92 var(--titre);
+  letter-spacing: -.03em; color: var(--galle);
+}
+.intro, .c-texte p { margin: 0 0 26px; max-width: 30ch; font: 400 19px/1.4 var(--texte); }
+.champ { display: block; font: 500 14px/1 var(--texte); margin: 0 0 6px; }
+#nom-commerce {
+  width: 100%; max-width: 26rem; margin: 0 0 22px;
+  font: 400 26px/1.2 var(--titre); color: var(--galle);
+  background: transparent; border: 0; border-bottom: 1.5px solid var(--galle);
+  padding: 8px 0 6px; border-radius: 0;
+}
+#nom-commerce::placeholder { color: rgba(30, 27, 24, .42); }
+#nom-commerce:focus { outline: none; border-bottom-color: var(--lapis); box-shadow: 0 1.5px 0 var(--lapis); }
+.metiers { border: 0; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; max-width: 30rem; }
+.metiers legend { font: 500 14px/1 var(--texte); padding: 0; margin: 0 0 10px; }
+.metiers label { position: relative; cursor: pointer; }
+.metiers input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.metiers span {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 15px;
+  border: 1.5px solid var(--galle); border-radius: 999px;
+  font: 500 15px/1 var(--texte);
+}
+.metiers input:checked + span { background: var(--galle); color: var(--eau); }
+.metiers input:focus-visible + span { outline: 2px solid var(--lapis); outline-offset: 3px; }
+.encres { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 14px/1.6 var(--texte); }
+.encres li { display: inline-flex; align-items: center; gap: 7px; }
+.tache { width: 13px; height: 12px; border-radius: 55% 45% 52% 48%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(30, 27, 24, .25); }
+
+.m-bassin { margin-top: 26px; }
+.cuve {
+  position: relative; width: 100%; max-width: 640px; aspect-ratio: 1;
+  background: var(--eau-metier, var(--eau));
+  box-shadow: inset 0 0 0 1.5px var(--galle);
+}
+.cuve > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.tirage { position: absolute; inset: -6px; z-index: 2; background: var(--eau-metier, var(--eau)); will-change: transform; }
+.tirage[hidden] { display: none; }
+.tirage canvas { display: block; width: 100%; height: 100%; }
+.m-outils { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 14px; max-width: 640px; }
+.m-outils[hidden] { display: none; }
+.m-outils #poser { margin-left: auto; }
+
+/* ---------- Le Chantier ---------- */
+.chantier { padding-bottom: 88px; }
+.c-texte p { margin-bottom: 30px; }
+.telephone {
+  position: relative; width: min(340px, 86vw); aspect-ratio: 9 / 18.6;
+  margin: 0 auto; border: 10px solid var(--galle); border-radius: 44px;
+  background: var(--galle); overflow: hidden;
+}
+.ecran { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: 34px; background: var(--eau); scrollbar-width: none; }
+.ecran::-webkit-scrollbar { display: none; }
+.ecran:focus-visible { outline: 2px solid var(--lapis); outline-offset: -4px; }
+/* la grille tracée au cordeau, avant que les blocs tombent */
+.telephone::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 34px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(30, 27, 24, .13) calc(25% - 1px) 25%);
+  background-position: 9px 0;
+  transform: scaleY(0); transform-origin: top; opacity: 0;
+}
+.grille-vue .telephone::after { animation: cordeau 2.6s cubic-bezier(.3, .6, .3, 1) forwards; }
+@keyframes cordeau {
+  0% { transform: scaleY(0); opacity: 1; }
+  22% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: .14; }
+}
+.autres { display: flex; flex-wrap: wrap; gap: 0 4px; align-items: center; max-width: 30rem; margin: 0 0 28px; font-size: 15px; }
+.autres span { width: 100%; margin-bottom: 2px; }
+.autres .vide { min-height: 40px; font-size: 15px; padding: 0 8px 0 0; }
+.autres .vide[aria-current="true"] { text-decoration: none; color: var(--garance); }
+.notes { list-style: none; margin: 28px 0 22px; padding: 0; max-width: 34ch; }
+.notes li { position: relative; padding: 0 0 14px 18px; font: 400 16px/1.45 var(--texte); }
+.notes li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 7px; border-radius: 55% 45% 50% 50%; background: var(--galle); }
+.notes li:last-child::before { background: var(--garance); }
+.c-actions { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 0; }
+
+/* ---------- Pied ---------- */
+.pied { padding: 56px var(--gutter) calc(40px + env(safe-area-inset-bottom)); border-top: 1.5px solid var(--galle); }
+.pied p { margin: 0 0 14px; max-width: 46ch; }
+.pied-nom { font: 600 34px/1 var(--titre); color: var(--lapis); }
+.pied-nom i { font-weight: 400; }
+.pied a { color: var(--galle); text-underline-offset: 4px; margin-right: 18px; }
+.pied a:hover { color: var(--lapis); }
+
+.debug {
+  position: absolute; top: 14px; right: var(--gutter); z-index: 4;
+  font: 500 12px/1.3 ui-monospace, monospace; color: var(--galle);
+  background: var(--eau); padding: 4px 6px;
+}
+
+/* téléphone et tablette : la palette sous le pouce, les outils en haut */
+@media (max-width: 899px) {
+  .phrase { bottom: calc(128px + env(safe-area-inset-bottom)); }
+  .outils {
+    top: 8px; bottom: auto; left: auto; right: calc(var(--gutter) - 6px);
+    flex-direction: column; align-items: flex-end; gap: 2px;
+  }
+  .outils button { padding: 10px 14px; font-size: 14px; }
+  .outils .vide { margin-left: 0; }
+  .projets { max-width: 30rem; }
+}
+
+@media (min-width: 900px) {
+  :root { --gutter: 36px; }
+  .marque { top: 28px; }
+  .phrase { bottom: 104px; }
+  .outils { right: auto; bottom: 34px; }
+  .outils .vide { margin-left: 18px; }
+
+  .projets {
+    left: auto; right: var(--gutter); bottom: auto; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: flex-end;
+  }
+  .palette { flex-direction: column; align-items: flex-end; gap: 4px; }
+  .legende { order: 2; margin: 14px 0 0; max-width: 15em; text-align: right; justify-content: flex-end; align-items: flex-start; }
+  .encre { gap: 14px; min-height: 52px; flex-direction: row-reverse; }
+  .encre .pastille { width: calc(var(--d) * 1.08); height: calc(var(--d) * 1.08); }
+  .encre .nom {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto;
+    font: 500 15px/1 var(--texte); color: var(--galle);
+  }
+  .encre:hover .nom { text-decoration: underline; text-underline-offset: 4px; }
+
+  .papier {
+    inset: 28px 36px;
+    grid-template-rows: none; grid-template-columns: 1.2fr 1fr;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(30, 27, 24, .12), 0 18px 40px -18px rgba(30, 27, 24, .3);
+  }
+  .empreinte { min-height: 0; }
+  .fiche { overflow-y: auto; padding: 52px 48px 40px; }
+  .fiche-capture img { max-height: 44vh; object-fit: cover; object-position: top; }
+
+  .suite { top: auto; bottom: 40px; left: auto; right: var(--gutter); }
+  .marbre { display: grid; grid-template-columns: minmax(300px, .78fr) 1.22fr; gap: 64px; align-items: start; padding-top: 110px; }
+  .m-bassin { margin-top: 0; }
+  .chantier { display: grid; grid-template-columns: minmax(260px, 1fr) auto minmax(280px, 1fr); gap: 56px; align-items: start; padding-top: 110px; }
+  .chantier .telephone { margin: 0; position: sticky; top: 28px; }
+  .c-notes { padding-top: 120px; }
+  .notes { margin-top: 0; }
+  .pied { display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: baseline; }
+}

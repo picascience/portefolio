@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inspecteur Karim</title>
+<meta name="description" content="Sites web pour les commerces et artisans, faits à Épinay-sur-Seine.">
+<meta name="theme-color" content="#D6DFDC">
+<meta property="og:title" content="Inspecteur Karim">
+<meta property="og:description" content="Un bassin d'ebru : faites tomber une goutte, peignez, et regardez votre site se construire.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23D6DFDC'/%3E%3Ccircle cx='31' cy='33' r='26' fill='%2323408E'/%3E%3Ccircle cx='31' cy='33' r='19' fill='%23C9962B'/%3E%3Ccircle cx='31' cy='33' r='13' fill='%23A8322D'/%3E%3Ccircle cx='31' cy='33' r='7' fill='%23D6DFDC'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Gambetta-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeneralSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/chantier.css">
+</head>
+<body>
+<main>
+  <section class="bassin" id="bassin" aria-label="Bassin d'ebru : touchez pour poser une goutte, glissez pour peigner, appui long sur une goutte de projet pour sa fiche">
+    <canvas id="eau"></canvas>
+    <p class="marque">Inspecteur <i>Karim</i></p>
+    <p class="phrase">Des sites pour les commerces du 93.</p>
+    <div class="outils">
+      <button type="button" id="peigne" aria-pressed="false">Peigne fin</button>
+      <button type="button" id="neuve" class="vide">Eau neuve</button>
+    </div>
+    <nav class="projets" aria-label="Projets">
+      <p class="legende" id="legende" aria-live="polite">Une goutte par projet. Faites-la tomber.</p>
+      <ul class="palette" id="palette"></ul>
+    </nav>
+    <a class="suite" href="#marbre">Et ton commerce&#8239;? <u>Marbre ta marque</u></a>
+  </section>
+
+  <section class="marbre" id="marbre" aria-labelledby="marbre-titre">
+    <div class="m-texte">
+      <h2 id="marbre-titre">Marbre ta marque</h2>
+      <p class="intro">Ton nom, ton métier, puis tu peignes. Le papier qui sort du bassin devient ton site.</p>
+      <label class="champ" for="nom-commerce">Nom du commerce</label>
+      <input id="nom-commerce" type="text" maxlength="32" autocomplete="organization" spellcheck="false" placeholder="Le Fournil d'Orgemont">
+      <fieldset class="metiers">
+        <legend>Ton métier</legend>
+        <label><input type="radio" name="metier" value="boulangerie"><span>Boulangerie</span></label>
+        <label><input type="radio" name="metier" value="garage"><span>Garage</span></label>
+        <label><input type="radio" name="metier" value="restaurant"><span>Restaurant</span></label>
+        <label><input type="radio" name="metier" value="coiffeur"><span>Coiffeur</span></label>
+        <label><input type="radio" name="metier" value="btp"><span>BTP</span></label>
+        <label><input type="radio" name="metier" value="boutique"><span>Boutique</span></label>
+        <label><input type="radio" name="metier" value="snack"><span>Snack</span></label>
+        <label><input type="radio" name="metier" value="cabinet"><span>Cabinet</span></label>
+      </fieldset>
+      <ul class="encres" id="encres-metier" aria-label="Les encres de ton métier"></ul>
+    </div>
+    <div class="m-bassin">
+      <div class="cuve">
+        <canvas id="marbre-eau" role="img" aria-label="Ton bassin : touche pour poser une goutte, glisse pour peigner"></canvas>
+        <div class="tirage" id="tirage" hidden><canvas aria-hidden="true"></canvas></div>
+      </div>
+      <div class="m-outils" id="avant">
+        <button type="button" id="marbre-peigne" class="cadre" aria-pressed="false">Peigne fin</button>
+        <button type="button" id="marbre-neuve" class="vide">Eau neuve</button>
+        <button type="button" id="poser" class="plein">Poser la feuille</button>
+      </div>
+      <div class="m-outils" id="apres" hidden>
+        <button type="button" id="construire" class="plein lapis">Construire mon site</button>
+        <button type="button" id="telecharger" class="cadre">Télécharger le PNG</button>
+        <button type="button" id="repeigner" class="vide">Reprendre le peigne</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chantier" id="chantier" aria-labelledby="chantier-titre">
+    <div class="c-texte">
+      <h2 id="chantier-titre">Le Chantier</h2>
+      <p>Ton site de <span class="metier-nom">boulangerie</span>, monté devant toi avec ton papier. Chaque bloc a sa raison, écrite à côté.</p>
+      <p class="autres" id="autres-metiers"><span>Le même papier, pour un autre métier&#8239;:</span></p>
+    </div>
+    <div class="telephone"><div class="ecran" tabindex="0" aria-label="Aperçu de ton site"><div class="site"></div></div></div>
+    <div class="c-notes">
+      <ul class="notes" id="notes" aria-label="Pourquoi chaque bloc"></ul>
+      <p class="c-actions">
+        <a id="pour-de-vrai" class="plein lapis" target="_blank" rel="noopener">Je veux ce site pour de vrai</a>
+        <button type="button" id="copier-lien" class="vide">Copier le lien</button>
+      </p>
+    </div>
+  </section>
+</main>
+<footer class="pied">
+  <p class="pied-nom">Inspecteur <i>Karim</i></p>
+  <p>Karim Ben Yaagoub, à Épinay-sur-Seine. Je fais des sites pour les boulangeries, garages, restos et artisans du 93, et des applis pour apprendre et pour jouer.</p>
+  <p><a href="https://picascience.github.io/">Toutes mes applis</a> <button type="button" id="son" class="vide" aria-pressed="false">Son coupé</button></p>
+</footer>
+<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-labelledby="fiche-nom" hidden>
+  <div class="papier">
+    <canvas class="empreinte" aria-hidden="true"></canvas>
+    <div class="fiche">
+      <h2 id="fiche-nom" tabindex="-1"></h2>
+      <p class="fiche-phrase"></p>
+      <figure class="fiche-capture"><img alt="" decoding="async" width="960" height="600"></figure>
+      <p class="fiche-actions">
+        <a class="ouvrir" target="_blank" rel="noopener">Ouvrir<span class="fleche" aria-hidden="true"> ↗</span></a>
+        <span class="bientot" hidden>En ligne bientôt</span>
+        <button type="button" class="remettre">Remettre à l'eau</button>
+      </p>
+    </div>
+  </div>
+</div>
+<script src="js/marbling.js"></script>
+<script src="js/opening.js"></script>
+<script src="js/projets.js"></script>
+<script src="js/metiers.js"></script>
+<script src="js/marbre.js"></script>
+<script src="js/modeles.js"></script>
+<script src="js/chantier.js"></script>
+<script src="js/son.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
